@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+.footer {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  color: #fff;
+  padding: 30px 50px 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr 1fr 1fr 0.8fr;
+  align-items: start;
+  column-gap: 35px;
+}
+
+.footer-titles h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.footer-titles h3 {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #eaeaea;
+}
+
+.footer-address {
+  display: flex;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.footer-icon {
+  font-size: 1.4rem;
+  margin-top: 3px;
+}
+
+.footer-links h4 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li {
+  margin-bottom: 6px;
+}
+.link-hover {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.link-hover:hover {
+  color: #1e3a8a;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 5px;
+}
+.footer-icons a {
+  color: white;
+  font-size: 1.6rem;
+}
+.footer-icons a:hover {
+  color: #1e3a8a;
+  transform: scale(1.15);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 18px;
+  padding-top: 10px;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+}

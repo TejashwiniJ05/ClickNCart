@@ -1,0 +1,106 @@
+body {
+  background-color: #f5f9ff;
+  color: #0a2540;
+  font-family: "Poppins", sans-serif;
+}
+
+.form-box {
+  width: 380px;
+  margin: 100px auto;
+  padding: 30px 35px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1e40af;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+}
+
+.form-box input:focus {
+  border: 2px solid #2563eb;
+}
+
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background: #1e40af;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.success {
+  color: #16a34a;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* =========================
+   PRODUCTS / DASHBOARD
+========================= */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card h3,
+.card h4 {
+  color: #1e40af;
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #1e40af;
+}
+
+#root {
+  display: flex;
+}

@@ -1,0 +1,32 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+/* Apply full-page dark gradient */
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient( 120deg, #020617, #0f172a, #1e3a8a);
+  background-attachment: fixed;
+  color: #fff; /* default text color */
+}
+
+
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: #020617;
+  display: block;          /* ✅ NOT flex */
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: block;          /* ✅ THIS FIXES EVERYTHING */
+}
