@@ -83,7 +83,7 @@ function Invoice() {
 
 
         <button onClick={generatePDF} className="download-btn">
-          Download Bill 📥
+          Download Bill 
         </button>
       </div>
     </div>

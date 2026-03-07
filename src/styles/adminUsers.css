@@ -1,0 +1,295 @@
+/* ============================= */
+/* PAGE & SCROLL GRADIENT BACKGROUND */
+/* ============================= */
+
+
+/* Make the entire page gradient, including scroll area */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg, #020617, #0f172a, #1e3a8a);
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+
+/* Admin Users page container */
+.admin-users-page {
+  min-height: 100vh;
+  background: transparent; /* remove any white from the container itself */
+  color: #0f172a;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+/* ============================= */
+/* ADMIN USERS PAGE */
+/* ============================= */
+
+
+.admin-users-page .admin-title {
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+  color: #1e3a8a;
+}
+
+
+.admin-users-page .back-btn {
+  margin-bottom: 15px;
+  padding: 8px 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* ============================= */
+/* SEARCH CARD */
+/* ============================= */
+
+
+.admin-users-page .search-card {
+  background: #ffffff;
+  padding: 20px 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+
+.admin-users-page .search-title {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+
+.admin-users-page .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.admin-users-page .search-box input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #dbeafe;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+
+.admin-users-page .search-box input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+
+.admin-users-page .search-box button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+.admin-users-page .search-box button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #2563eb, #1e3a8a);
+  transform: translateY(-1px);
+}
+
+
+.admin-users-page .search-box button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================= */
+/* TABLE */
+/* ============================= */
+
+
+.admin-users-page .table-container {
+  margin-top: 25px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  margin-bottom: 60px;
+  overflow-x: auto;
+}
+
+
+.admin-users-page .user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+
+.admin-users-page .user-table thead {
+  background: #1e3a8a;
+  color: white;
+}
+
+
+.admin-users-page .user-table th,
+.admin-users-page .user-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+
+.admin-users-page .user-table tbody tr:nth-child(even) {
+  background: #f1f5ff;
+}
+
+
+.admin-users-page .user-table tbody tr:hover {
+  background: #e0e7ff;
+}
+
+
+/* ============================= */
+/* ROLE BADGES */
+/* ============================= */
+
+
+.admin-users-page .role-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+
+.admin-users-page .role-badge.admin {
+  background: #dc2626;
+  color: white;
+}
+
+
+.admin-users-page .role-badge.customer {
+  background: #2563eb;
+  color: white;
+}
+
+
+/* ============================= */
+/* ACTION BUTTONS */
+/* ============================= */
+
+
+.admin-users-page .action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.admin-users-page .action-buttons button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+.admin-users-page .edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+
+.admin-users-page .edit-btn:hover {
+  background: #1e40af;
+}
+
+
+.admin-users-page .delete-btn {
+  background: #dc2626;
+  color: white;
+}
+
+
+.admin-users-page .delete-btn:hover {
+  background: #b91c1c;
+}
+
+
+/* ============================= */
+/* EDIT USER PAGE */
+/* ============================= */
+
+
+.admin-edit-user {
+  min-height: calc(100vh - 40px);
+  padding-bottom: 60px;
+}
+
+
+.admin-edit-user .user-table th {
+  background: #f1f5ff;
+  color: #1e3a8a;
+  width: 25%;
+  text-align: left;
+}
+
+
+.admin-edit-user .table-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+
+/* ============================= */
+/* FIX TEXT COLORS */
+/* ============================= */
+
+
+.admin-users-page {
+  color: #0f172a;
+}
+
+
+.admin-users-page .user-table td {
+  color: #0f172a;
+}
+/* ============================= */
+/* BACK BUTTON - CONSISTENT STYLE */
+/* ============================= */
+.admin-users-page .back-btn {
+  background-color: #1e3a8a;   /* same deep blue as other pages */
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+
+.admin-users-page .back-btn:hover {
+  background-color: #2563eb;  /* hover effect same as other pages */
+}

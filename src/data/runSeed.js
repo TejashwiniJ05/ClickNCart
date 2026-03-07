@@ -6,18 +6,17 @@ import { laptops } from "./seedProducts";
 export const seedFirestore = async () => {
   try {
     for (const laptop of laptops) {
-
-
       // SALE ENTRY
       await addDoc(collection(db, "products"), {
         name: laptop.name,
         brand: laptop.brand,
         specs: laptop.specs,
-        rating: laptop.rating,
-        image: laptop.image,
+        imgUrl: laptop.imgUrl || laptop.image || "",
         category: "laptop",
         type: "sale",
-        price: laptop.salePrice
+        price: laptop.salePrice || 0,
+        stock: laptop.stock || 0,
+        createdAt: new Date()
       });
 
 
@@ -26,11 +25,12 @@ export const seedFirestore = async () => {
         name: laptop.name,
         brand: laptop.brand,
         specs: laptop.specs,
-        rating: laptop.rating,
-        image: laptop.image,
+        imgUrl: laptop.imgUrl || laptop.image || "",
         category: "laptop",
         type: "rent",
-        pricePerMonth: laptop.rentPrice
+        rentPrice: laptop.rentPrice || 0,
+        stock: laptop.stock || 0,
+        createdAt: new Date()
       });
     }
 
@@ -40,5 +40,3 @@ export const seedFirestore = async () => {
     console.error("❌ SEED ERROR:", error);
   }
 };
-
-

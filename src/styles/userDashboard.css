@@ -164,11 +164,10 @@
     margin-bottom: 10px;
   }
 }
-/* ============================= */
-/* Edit Profile Styling */
-/* ============================= */
 
-/* Edit form container */
+/* =========================
+   EDIT PROFILE STYLING
+========================= */
 .user-details input {
   background: #f9fafb;
   border: 1px solid #d1d5db;
@@ -178,21 +177,18 @@
   transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Focus effect */
 .user-details input:focus {
   outline: none;
   border-color: #4a6cf7;
   box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.15);
 }
 
-/* Save / Cancel wrapper */
 .profile-actions {
   display: flex;
   gap: 12px;
   margin-top: 14px;
 }
 
-/* Save button */
 .profile-actions button:first-child {
   background-color: #4a6cf7;
   color: white;
@@ -201,7 +197,6 @@
   font-weight: 500;
 }
 
-/* Cancel button */
 .profile-actions button:last-child {
   background-color: #e5e7eb;
   color: #111827;
@@ -209,12 +204,10 @@
   border-radius: 8px;
 }
 
-/* Hover effects */
 .profile-actions button:hover {
   opacity: 0.95;
 }
 
-/* Edit Profile button */
 .user-details button:not(.logout-btn) {
   background-color: #4a6cf7;
   color: white;
@@ -223,7 +216,9 @@
   margin-top: 10px;
 }
 
-/* Responsive */
+/* =========================
+   RESPONSIVE EDIT PROFILE
+========================= */
 @media (max-width: 600px) {
   .user-card {
     flex-direction: column;

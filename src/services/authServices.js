@@ -5,27 +5,15 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   sendPasswordResetEmail,
-  signOut
+  signOut,
 } from "firebase/auth";
-import {
-  collection,
-  doc,
-  getDocs,
-  setDoc,
-  serverTimestamp,
-  query,
-  where
-} from "firebase/firestore";
+import { collection, doc, getDocs, setDoc, serverTimestamp, query, where } from "firebase/firestore";
 
 /* ---------- REGISTER USER ---------- */
 export const registerUser = async (formData) => {
   try {
-    // Create user in Firebase Auth
-    const userCredential = await createUserWithEmailAndPassword(
-      auth,
-      formData.email,
-      formData.password
-    );
+    const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
+    const uid = userCredential.user.uid;
 
     const usersRef = collection(db, "users");
     const snapshot = await getDocs(usersRef);
@@ -37,24 +25,18 @@ export const registerUser = async (formData) => {
       lastName: formData.lastName || "",
       email: formData.email,
       mobile: formData.mobile,
-      authUid: userCredential.user.uid,
+      authUid: uid,
       role: "customer",
+      customId,
       createdAt: serverTimestamp(),
     };
 
-    // Save user in Firestore
     await setDoc(doc(db, "users", customId), payload);
-
-    // ✅ Sign out immediately to prevent auto-login
     await signOut(auth);
 
-    return {
-      customId,
-      role: "customer",
-      ...userCredential.user,
-    };
+    return { customId, role: "customer", ...userCredential.user };
   } catch (error) {
-    throw new Error(error?.message || String(error));
+    throw new Error(error?.message || "Registration failed. Please try again.");
   }
 };
 
@@ -68,21 +50,35 @@ export const loginUser = async (email, password) => {
     const q = query(usersRef, where("authUid", "==", uid));
     const snapshot = await getDocs(q);
 
-    if (snapshot.empty) throw new Error("User not found in database");
+    if (snapshot.empty) {
+      await signOut(auth);
+      const err = new Error("Invalid credentials. Please try again.");
+      err.code = "wrong-credentials";
+      throw err;
+    }
 
-    const userDoc = snapshot.docs[0];
-    const role = userDoc.data().role;
+    const userDoc = snapshot.docs[0].data();
 
-    // Prevent admin login from user panel
-    if (role === "admin") throw new Error("Admin cannot login from user panel");
+    // Block admin from logging in from user panel
+    if (userDoc.role === "admin") {
+      await signOut(auth);
+      const err = new Error("Admin cannot login from user panel.");
+      err.code = "admin-login-blocked";
+      throw err;
+    }
 
-    return {
-      ...userCredential.user,
-      customId: userDoc.id,
-      role: role,
-    };
+    return { ...userCredential.user, customId: userDoc.customId, role: userDoc.role };
   } catch (error) {
-    throw new Error(error.message);
+    if (
+      error.code === "auth/user-not-found" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/invalid-email"
+    ) {
+      const err = new Error("Invalid credentials. Please try again.");
+      err.code = "wrong-credentials";
+      throw err;
+    }
+    throw error;
   }
 };
 
@@ -96,21 +92,34 @@ export const loginAdmin = async (email, password) => {
     const q = query(usersRef, where("authUid", "==", uid));
     const snapshot = await getDocs(q);
 
-    if (snapshot.empty) throw new Error("Admin not found in database");
+    if (snapshot.empty) {
+      await signOut(auth);
+      const err = new Error("Invalid credentials. Please try again.");
+      err.code = "wrong-credentials";
+      throw err;
+    }
 
-    const userDoc = snapshot.docs[0];
-    const role = userDoc.data().role;
+    const userDoc = snapshot.docs[0].data();
 
-    // Prevent user login from admin panel
-    if (role !== "admin") throw new Error("You are not an admin!");
+    if (userDoc.role !== "admin") {
+      await signOut(auth);
+      const err = new Error("You are not an admin.");
+      err.code = "not-admin";
+      throw err;
+    }
 
-    return {
-      ...userCredential.user,
-      customId: userDoc.id,
-      role: role,
-    };
+    return { ...userCredential.user, customId: userDoc.customId, role: userDoc.role };
   } catch (error) {
-    throw new Error(error.message);
+    if (
+      error.code === "auth/user-not-found" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/invalid-email"
+    ) {
+      const err = new Error("Invalid credentials. Please try again.");
+      err.code = "wrong-credentials";
+      throw err;
+    }
+    throw error;
   }
 };
 
@@ -125,33 +134,37 @@ export const googleLogin = async () => {
     const q = query(usersRef, where("authUid", "==", user.uid));
     const snapshot = await getDocs(q);
 
-    let customId;
-
     if (snapshot.empty) {
-      const allUsers = await getDocs(usersRef);
-      const userCount = allUsers.size + 1;
-      customId = "U026" + String(userCount).padStart(4, "0");
-
-      await setDoc(doc(db, "users", customId), {
-        firstName: user.displayName || "",
-        lastName: "",
-        email: user.email,
-        mobile: "",
-        authUid: user.uid,
-        role: "customer",
-        createdAt: serverTimestamp(),
-      });
-    } else {
-      customId = snapshot.docs[0].id;
+      await signOut(auth);
+      const error = new Error("Invalid credentials. Please try again.");
+      error.code = "wrong-credentials";
+      throw error;
     }
 
-    return {
-      ...user,
-      customId,
-      role: "customer",
-    };
+    const userDoc = snapshot.docs[0].data();
+
+    if (userDoc.role === "admin") {
+      await signOut(auth);
+      const error = new Error("Admin cannot login from user panel.");
+      error.code = "admin-login-blocked";
+      throw error;
+    }
+
+    return { ...user, customId: userDoc.customId, role: userDoc.role };
   } catch (error) {
-    throw new Error(error.message);
+    throw new Error(error.message || "Google login failed. Please try again.");
+  }
+};
+
+/* ---------- LOGOUT USER ---------- */
+export const logoutUser = async () => {
+  try {
+    await signOut(auth);
+    return true;
+  } catch (error) {
+    const err = new Error("Logout failed. Please try again.");
+    err.code = "logout-failed";
+    throw err;
   }
 };
 
@@ -161,16 +174,8 @@ export const forgotPassword = async (email) => {
     await sendPasswordResetEmail(auth, email);
     return true;
   } catch (error) {
-    throw new Error(error.message);
-  }
-};
-
-/* ---------- LOGOUT ---------- */
-export const logoutUser = async () => {
-  try {
-    await signOut(auth);
-    return true;
-  } catch (error) {
-    throw new Error(error.message);
+    const err = new Error("Failed to send reset email. Please try again.");
+    err.code = "forgot-password-failed";
+    throw err;
   }
 };

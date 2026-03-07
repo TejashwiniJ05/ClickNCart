@@ -1,19 +1,43 @@
 import React from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { FaHome, FaSyncAlt, FaTag, FaUser } from "react-icons/fa";
 import "../styles/bottomnav.css";
 
 function BottomNav() {
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   const searchQuery = queryParams.get("q") || "";
 
-  // Determine current section
   const isRent = location.pathname.startsWith("/rent");
   const isSale = location.pathname.startsWith("/sale");
 
+  // Handle account click
+  const handleAccountClick = () => {
+    const userRole = localStorage.getItem("role");
+
+    if (!userRole) {
+      navigate("/access-required", { replace: false });
+      return;
+    }
+
+    if (userRole === "admin") {
+      navigate("/dashboard/admin", { replace: false });
+    } else {
+      navigate("/dashboard/user", { replace: false });
+    }
+  };
+
+  // Determine if Account should be active
+  const isAccountActive =
+    location.pathname.startsWith("/dashboard/user") ||
+    location.pathname.startsWith("/dashboard/admin") ||
+    location.pathname.startsWith("/my-orders") ||
+    location.pathname === "/access-required";
+
   return (
     <div className="bottom-nav">
+
       {/* HOME */}
       <NavLink
         to="/"
@@ -42,13 +66,14 @@ function BottomNav() {
       </NavLink>
 
       {/* ACCOUNT */}
-      <NavLink
-        to="/dashboard/user"
-        className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
+      <button
+        className={isAccountActive ? "nav-item active" : "nav-item"}
+        onClick={handleAccountClick}
       >
         <FaUser />
         <span>Account</span>
-      </NavLink>
+      </button>
+
     </div>
   );
 }

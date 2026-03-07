@@ -6,7 +6,7 @@ import { collection, query, where, getDocs } from "firebase/firestore";
 import Layout from "../components/Layout";
 import { logoutUser } from "../services/authServices";
 import { updateUserProfile } from "../services/userServices";
-import { FaBoxOpen, FaTools, FaHome, FaUserEdit } from "react-icons/fa";
+import { FaBoxOpen, FaTools, FaPhone, FaUserEdit } from "react-icons/fa";
 import "../styles/userDashboard.css";
 
 function UserDashboard() {
@@ -138,27 +138,37 @@ function UserDashboard() {
 
         {/* Menu Cards */}
         <div className="menu-cards">
-          <div className="menu-card">
+          <div
+            className="menu-card"
+            onClick={() => navigate("/my-orders")}
+          >
             <FaBoxOpen className="menu-icon" />
             <span>My Orders</span>
           </div>
+
           <div
-          className="menu-card"
-          onClick={() => navigate("/dashboard/my-services")}
->
-         <FaTools className="menu-icon" />
-          <span>My Services</span>
-         </div>
-          
-          <div className="menu-card">
-            <FaHome className="menu-icon" />
-            <span>Manage Addresses</span>
+            className="menu-card"
+            onClick={() => navigate("/dashboard/my-services")}
+          >
+            <FaTools className="menu-icon" />
+            <span>My Services</span>
           </div>
-          <div className="menu-card" onClick={() => navigate("/dashboard/edit-profile")}>
-  <FaUserEdit className="menu-icon" />
-  <span>Edit Profile</span>
-</div>
-          
+
+          <div
+            className="menu-card"
+            onClick={() => navigate("/contact-us")}
+          >
+            <FaPhone className="menu-icon" />
+            <span>Contact Us</span>
+          </div>
+
+          <div
+            className="menu-card"
+            onClick={() => navigate("/dashboard/edit-profile")}
+          >
+            <FaUserEdit className="menu-icon" />
+            <span>Edit Profile</span>
+          </div>
         </div>
 
         {/* Edit Profile Modal */}
@@ -195,7 +205,7 @@ function UserDashboard() {
           <h3>Welcome To Your Account</h3>
           <p>
             Hi <strong>{currentUser.firstName} {currentUser.lastName}</strong>, you
-            can manage your orders, profile, and addresses from here.
+            can manage your orders, profile, and contact options from here.
           </p>
         </div>
       </div>

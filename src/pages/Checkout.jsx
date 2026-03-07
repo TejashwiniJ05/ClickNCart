@@ -31,6 +31,7 @@ function Checkout() {
     city: "",
     state: "",
     pincode: "",
+    paymentMethod: "Cash on Delivery", // added paymentMethod here
   });
 
   const [errors, setErrors] = useState({});
@@ -38,7 +39,7 @@ function Checkout() {
   const [savedAddress, setSavedAddress] = useState(null);
   const [isEditing, setIsEditing] = useState(true);
   const [loading, setLoading] = useState(true);
-  const [cartItems, setCartItems] = useState([]); // Reactive cart state
+  const [cartItems, setCartItems] = useState([]);
 
   /* ================= LOAD USER ================= */
   useEffect(() => {
@@ -69,16 +70,22 @@ function Checkout() {
               city: userData.address.city || "",
               state: userData.address.state || "",
               pincode: userData.address.pincode || "",
+              paymentMethod: "Cash on Delivery", // keep it for saved address
             };
+
             setFormData(loadedAddress);
             setSavedAddress(loadedAddress);
             setIsEditing(false);
           }
 
-          // Reactive cart listener
           const cartRef = collection(db, "users", docId, "cart");
+
           unsubscribeCart = onSnapshot(cartRef, (snapshot) => {
-            const loadedCart = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+            const loadedCart = snapshot.docs.map((doc) => ({
+              id: doc.id,
+              ...doc.data(),
+            }));
+
             setCartItems(loadedCart);
           });
         }
@@ -86,7 +93,7 @@ function Checkout() {
         console.error("Error loading user:", error);
       }
 
-      setLoading(false); // Always set loading false at the end
+      setLoading(false);
     });
 
     return () => {
@@ -134,7 +141,6 @@ function Checkout() {
     }
 
     try {
-      // Filter cart items for selected items
       const cartItemsToOrder = cartItems.filter((item) =>
         selectedItems.length > 0 ? selectedItems.includes(item.id) : true
       );
@@ -163,23 +169,54 @@ function Checkout() {
 
       const customOrderId = `O26${String(newOrderNumber).padStart(4, "0")}`;
 
-      // CREATE ORDER
       await setDoc(doc(db, "orders", customOrderId), {
         orderId: customOrderId,
         userId: userDocId,
         cart: cartItemsToOrder,
         deliveryDetails: formData,
+        paymentMethod: formData.paymentMethod, // include paymentMethod
         totalAmount,
         status: "Pending",
         createdAt: serverTimestamp(),
       });
 
-      // DELETE SELECTED ITEMS
+      /* ================= STOCK UPDATE (FIXED) ================= */
+      for (let item of cartItemsToOrder) {
+        const productId = item.productId || item.id;
+
+        const productRef = doc(db, "products", productId);
+        const productSnap = await getDoc(productRef);
+
+        if (!productSnap.exists()) {
+          console.error("Product not found:", productId);
+          continue;
+        }
+
+        const currentStock = productSnap.data().stock || 0;
+
+        if (currentStock <= 0) {
+          alert(`${item.name} is Out of Stock`);
+          return;
+        }
+
+        const newStock = currentStock - item.quantity;
+
+        if (newStock < 0) {
+          alert(`Not enough stock for ${item.name}`);
+          return;
+        }
+
+        await updateDoc(productRef, {
+          stock: newStock,
+        });
+      }
+
+      /* ================= DELETE CART ITEMS ================= */
       for (let item of cartItemsToOrder) {
         await deleteDoc(doc(db, "users", userDocId, "cart", item.id));
       }
 
-      // SAVE ADDRESS
+      /* ================= SAVE ADDRESS ================= */
       await updateDoc(doc(db, "users", userDocId), {
         address: {
           name: formData.name,
@@ -192,7 +229,6 @@ function Checkout() {
         },
       });
 
-      // NAVIGATE TO SUCCESS PAGE
       navigate("/order-success", {
         replace: true,
         state: {
@@ -225,10 +261,11 @@ function Checkout() {
       <div className="checkout-box">
         <h2>Delivery Details</h2>
 
-        {/* SAVED ADDRESS */}
+        {/* ================= SAVED ADDRESS ================= */}
         {savedAddress && !isEditing && (
           <div className="saved-address">
             <h3>Saved Address</h3>
+
             <p>
               <strong>{savedAddress.name}</strong>
             </p>
@@ -237,6 +274,11 @@ function Checkout() {
             <p>{savedAddress.address}</p>
             <p>
               {savedAddress.city}, {savedAddress.state} - {savedAddress.pincode}
+            </p>
+
+            {/* PAYMENT METHOD */}
+            <p>
+              <strong>Payment Method:</strong> {savedAddress.paymentMethod}
             </p>
 
             <div className="btn-row">
@@ -254,13 +296,15 @@ function Checkout() {
           </div>
         )}
 
-        {/* ADDRESS FORM */}
+        {/* ================= FORM ================= */}
         {isEditing && (
           <form onSubmit={handleSubmit} noValidate>
             <input
               type="text"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               placeholder="Full Name"
             />
             {errors.name && <span className="error">{errors.name}</span>}
@@ -268,7 +312,9 @@ function Checkout() {
             <input
               type="tel"
               value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value })
+              }
               placeholder="Phone"
             />
             {errors.phone && <span className="error">{errors.phone}</span>}
@@ -276,14 +322,18 @@ function Checkout() {
             <input
               type="email"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               placeholder="Email"
             />
             {errors.email && <span className="error">{errors.email}</span>}
 
             <textarea
               value={formData.address}
-              onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, address: e.target.value })
+              }
               placeholder="Address"
             />
             {errors.address && <span className="error">{errors.address}</span>}
@@ -291,7 +341,9 @@ function Checkout() {
             <input
               type="text"
               value={formData.city}
-              onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, city: e.target.value })
+              }
               placeholder="City"
             />
             {errors.city && <span className="error">{errors.city}</span>}
@@ -299,7 +351,9 @@ function Checkout() {
             <input
               type="text"
               value={formData.state}
-              onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, state: e.target.value })
+              }
               placeholder="State"
             />
             {errors.state && <span className="error">{errors.state}</span>}
@@ -307,10 +361,27 @@ function Checkout() {
             <input
               type="text"
               value={formData.pincode}
-              onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, pincode: e.target.value })
+              }
               placeholder="Pincode"
             />
             {errors.pincode && <span className="error">{errors.pincode}</span>}
+
+            {/* ================= PAYMENT METHOD ================= */}
+            <div className="payment-section">
+              <h3>Payment Method</h3>
+              <label>
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="Cash on Delivery"
+                  checked
+                  readOnly
+                />
+                Cash on Delivery
+              </label>
+            </div>
 
             <button className="primary-btn" type="submit">
               {savedAddress ? "Update & Place Order" : "Place Order"}

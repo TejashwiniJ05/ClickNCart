@@ -159,3 +159,25 @@
 .order-total span {
   color: green;
 }
+
+.success-card h3 {
+  font-size: 18px;
+  color: #111827; /* dark color so visible on white card */
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.success-card ul {
+  color:black;
+  list-style-type: disc; 
+  padding-left: 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.success-card li {
+  font-size: 15px;
+  color: #111827;
+  text-align: center; 
+  margin-bottom: 8px;
+}

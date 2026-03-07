@@ -1,93 +1,143 @@
-import React, { useState } from "react";
-import Layout from "../components/Layout";
+import React, { useEffect, useState } from "react";
+import AdminLayout from "../components/AdminLayout";
 import "../styles/adminDashboard.css";
-import { getUserByCustomId } from "../services/adminServices";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../firebase/firebase";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+
+import { db } from "../firebase/firebase";
+import { collection, getDocs } from "firebase/firestore";
+
+
+/* ICONS */
+import {
+  Users,
+  Package,
+  ShoppingCart,
+  Settings,
+  FileBarChart,
+  Repeat,
+} from "lucide-react";
 
 
 function AdminDashboard() {
-  const [searchId, setSearchId] = useState("");
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSearch = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    const id = searchId.trim();
-    if (!id) {
-      setError("Please enter a Custom ID.");
-      setUser(null);
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    try {
-      const userData = await getUserByCustomId(id);
-      setUser(userData);
-    } catch (err) {
-      setUser(null);
-      setError(err.message || "User not found");
-    } finally {
-      setLoading(false);
-    }
-  };
-  const navigate = useNavigate();
-
-useEffect(() => {
-  const unsubscribe = onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      navigate("/login/user");
-    }
+  const [stats, setStats] = useState({
+    users: 0,
+    products: 0,
+    orders: 0,
+    rentals: 0,
   });
-  return () => unsubscribe();
-}, []);
+
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const usersSnap = await getDocs(collection(db, "users"));
+        const productsSnap = await getDocs(collection(db, "products"));
+        const ordersSnap = await getDocs(collection(db, "orders"));
+        const rentalsSnap = await getDocs(collection(db, "rentals"));
+
+
+        setStats({
+          users: usersSnap.size,
+          products: productsSnap.size,
+          orders: ordersSnap.size,
+          rentals: rentalsSnap.size,
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+
+    fetchStats();
+  }, []);
 
 
   return (
-    <Layout>
-      <div className="admin-dashboard">
-        <h2 className="admin-title">Admin Dashboard</h2>
+    <AdminLayout>
+      <div className="admin-dashboard-page">
 
-        <form className="search-box" onSubmit={handleSearch}>
-          <input
-            type="text"
-            placeholder="Enter Custom ID (U0260001)"
-            value={searchId}
-            onChange={(e) => setSearchId(e.target.value)}
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? "Searching..." : "Search"}
-          </button>
-        </form>
 
-        {error && <div style={{ color: "crimson", marginTop: 12 }}>{error}</div>}
+        {/* ===== HEADING ===== */}
+        <h1 className="admin-dashboard-heading">
+          ADMIN DASHBOARD
+        </h1>
 
-        <div style={{ marginTop: 20 }}>
-          {loading ? (
-            <div>Loading...</div>
-          ) : user ? (
-            <div className="user-card">
-              <h3>User Details</h3>
-              <p><strong>Custom ID:</strong> {user.id}</p>
-              <p><strong>Name:</strong> {user.firstName} {user.lastName}</p>
-              <p><strong>Email:</strong> {user.email}</p>
-              <p><strong>Mobile:</strong> {user.mobile}</p>
-              <p><strong>Auth UID:</strong> {user.authUid}</p>
-              <p><strong>Role:</strong> {user.role}</p>
-            </div>
-          ) : (
-            <div style={{ padding: 20, background: "#f8f8f8", borderRadius: 6 }}>
-              <em>Search by Custom ID to display user details.</em>
-            </div>
-          )}
+
+        {/* ===== STATS ===== */}
+        <div className="dashboard-grid">
+          <div className="dashboard-card">
+            <div className="dashboard-card-title">Total Users</div>
+            <div className="dashboard-card-number">{stats.users}</div>
+          </div>
+
+
+          <div className="dashboard-card">
+            <div className="dashboard-card-title">Total Products</div>
+            <div className="dashboard-card-number">{stats.products}</div>
+          </div>
+
+
+          <div className="dashboard-card">
+            <div className="dashboard-card-title">Total Orders</div>
+            <div className="dashboard-card-number">{stats.orders}</div>
+          </div>
+
+
+          <div className="dashboard-card">
+            <div className="dashboard-card-title">Total Rentals</div>
+            <div className="dashboard-card-number">{stats.rentals}</div>
+          </div>
         </div>
+
+
+        {/* ===== PREMIUM ACTION TILES ===== */}
+        <div className="action-tiles">
+
+
+          <Link to="/admin/users" className="action-tile blue">
+            <Users size={70} />
+            <span>Manage Users</span>
+          </Link>
+
+
+          <Link to="/admin/products" className="action-tile green">
+            <Package size={70} />
+            <span>Manage Products</span>
+          </Link>
+
+
+          <Link to="/admin/manage-orders" className="action-tile orange">
+            <ShoppingCart size={70} />
+            <span>Manage Orders</span>
+          </Link>
+
+
+          <Link to="/manage-services" className="action-tile red">
+            <Settings size={70} />
+            <span>Manage Services</span>
+          </Link>
+
+
+          <Link to="/admin/reports" className="action-tile sky">
+            <FileBarChart size={70} />
+            <span>Generate Reports</span>
+          </Link>
+
+
+          <Link to="/admin/rentals" className="action-tile purple">
+            <Repeat size={70} />
+            <span>Manage Rentals</span>
+          </Link>
+
+
+        </div>
+
+
       </div>
-    </Layout>
+    </AdminLayout>
   );
 }
+
 
 export default AdminDashboard;

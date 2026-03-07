@@ -1,0 +1,108 @@
+/* ============================= */
+/* MANAGE ORDERS PAGE */
+/* ============================= */
+
+
+.manage-orders-page {
+  padding: 30px;
+  text-align: center;
+  background: #f4f8ff; /* light blue tint */
+  min-height: 100vh;
+  position: relative; /* needed for absolute positioning of back button */
+}
+
+
+/* BACK BUTTON */
+.back-btn {
+  background: #1e3a8a;   /* deep blue (same as icons) */
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+
+
+  /* Move to top left */
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+
+.back-btn:hover {
+  background: #274bb5;
+}
+
+
+/* TITLE */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 30px;
+}
+
+
+
+
+/* ORDER CARDS GRID */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* increased size */
+  gap: 30px; /* slightly bigger gap */
+  justify-content: center;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+
+/* ORDER CARD */
+.order-card {
+  background: white;
+  padding: 35px; /* increased padding */
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.15);
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+  border: 2px solid transparent;
+  min-height: 220px; /* bigger height */
+}
+
+
+.order-card:hover {
+  transform: translateY(-6px);
+  border-color: #1e3a8a;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
+}
+
+
+/* CARD ICON */
+.order-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+
+.order-icon.sales {
+  color: #1e3a8a; /* blue */
+}
+
+
+.order-icon.rent {
+  color: #1e40af; /* slightly darker blue */
+}
+
+
+.order-card h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #1e3a8a;
+}
+
+
+.order-card p {
+  font-size: 14px;
+  color: #4b5563;
+}

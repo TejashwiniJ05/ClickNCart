@@ -1,0 +1,43 @@
+/* Container */
+.return-container {
+  color: #222;
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  line-height: 1.8;
+}
+
+/* All headings in #1e40af */
+.return-container h1,
+.return-container h2,
+.return-container h3,
+.return-container h4 {
+  color: #1e40af;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: left; /* h1/h2 can be centered separately */
+}
+
+/* Optional: center top headings */
+.return-container h1,
+.return-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Lists */
+.return-container ul {
+  padding-left: 20px;
+}
+
+.return-container li {
+  margin-bottom: 8px;
+}
+
+/* Paragraphs */
+.return-container p {
+  margin-bottom: 10px;
+}

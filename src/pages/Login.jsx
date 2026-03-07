@@ -2,15 +2,15 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { loginUser, googleLogin } from "../services/authServices";
-import "../styles/form.css";
 import { FcGoogle } from "react-icons/fc";
+import "../styles/login.css";
 
 function Login() {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // Clear email/password on mount to prevent autofill
   useEffect(() => {
     setEmail("");
     setPassword("");
@@ -18,36 +18,46 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       const user = await loginUser(email, password);
 
-      // Save role in localStorage after manual login
       localStorage.setItem("role", user.role || "customer");
 
       alert(`Login successful! Welcome ${user.email}`);
+
       navigate("/dashboard/user", { replace: true });
     } catch (err) {
-      alert(err.message);
+      console.log("Login error:", err); // for debugging
+      alert("Login failed. Please try again."); // generic error message
+      setEmail("");
+      setPassword("");
     }
   };
 
   const handleGoogleLogin = async () => {
     try {
       const user = await googleLogin();
+
       localStorage.setItem("role", user.role || "customer");
+
       alert(`Google login successful! Welcome ${user.email}`);
-      navigate("/", { replace: true }); // instead of /dashboard/user
+
+      navigate("/dashboard/user", { replace: true });
     } catch (err) {
-      alert(err.message);
+      console.log("Google login error:", err); // for debugging
+      alert("Login failed. Please try again."); // generic error message
+      setEmail("");
+      setPassword("");
     }
   };
 
   return (
     <Layout>
-      <div className="form-box">
+      <div className="login-container">
         <h2>Login</h2>
+
         <form onSubmit={handleSubmit} autoComplete="off">
-          {/* Hidden dummy field to prevent autofill */}
           <input type="text" style={{ display: "none" }} />
 
           <input
@@ -58,6 +68,7 @@ function Login() {
             required
             autoComplete="off"
           />
+
           <input
             type="password"
             placeholder="Password"
@@ -66,51 +77,27 @@ function Login() {
             required
             autoComplete="new-password"
           />
-          <button
-            type="submit"
-            style={{
-              backgroundColor: "#1e40af",
-              color: "#fff",
-              padding: "10px",
-              width: "100%",
-              border: "none",
-              borderRadius: "5px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "1rem",
-              marginTop: "10px",
-              transition: "0.3s",
-            }}
-            onMouseEnter={(e) => (e.target.style.backgroundColor = "#1d4ed8")}
-            onMouseLeave={(e) => (e.target.style.backgroundColor = "#1e40af")}
-          >
+
+          {/* Login Button */}
+          <button type="submit" className="primary-btn">
             Login
           </button>
         </form>
 
-        <p style={{ marginTop: "10px", textAlign: "center" }}>
+        <div className="login-footer">
           <a href="/forgot-password">Forgot Password?</a>
-        </p>
+          <span onClick={() => navigate("/register")}>
+            New User? Register
+          </span>
+        </div>
 
+        {/* Google Login Button */}
         <button
           type="button"
-          style={{
-            marginTop: "10px",
-            background: "#fff",
-            color: "#000",
-            width: "100%",
-            padding: "10px",
-            border: "none",
-            borderRadius: "5px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "8px",
-            cursor: "pointer",
-          }}
+          className="google-btn"
           onClick={handleGoogleLogin}
         >
-          <FcGoogle style={{ fontSize: "1.5rem" }} />
+          <FcGoogle size={22} />
           Login with Google
         </button>
       </div>

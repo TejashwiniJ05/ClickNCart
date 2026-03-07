@@ -1,6 +1,6 @@
 import React from "react";
-import "../styles/footer.css"; 
-import { FaInstagram, FaWhatsapp, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import "../styles/footer.css";
+import { FaFacebook, FaWhatsapp, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -24,26 +24,42 @@ const Footer = () => {
         <div className="footer-links">
           <h4>Policies</h4>
           <ul>
-            <li>Terms of Service</li>
-            <li>Privacy Policy</li>
-            <li>Return Policy</li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/return">Return Policy</a></li>
           </ul>
         </div>
 
         <div className="footer-links">
           <h4>Explore</h4>
           <ul>
-            <li>Home</li>
-            <li>Products</li>
-            <li>About</li>
-            <li>Contact</li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
 
         <div className="footer-icons">
-          <FaWhatsapp />
-          <FaInstagram />
-          <FaPhoneAlt />
+          <a 
+            href="https://wa.me/919901450558" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            <FaWhatsapp />
+          </a>
+
+          <a 
+            href="https://www.facebook.com/www.jeraphictechnologies.in" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            <FaFacebook />
+          </a>
+
+          <a href="tel:+919901450558">
+            <FaPhoneAlt />
+          </a>
         </div>
       </div>
 
@@ -55,4 +71,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

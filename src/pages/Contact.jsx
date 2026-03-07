@@ -20,7 +20,7 @@ function Contact() {
 
             <div className="contact-item">
               <FaPhoneAlt />
-              <span>+91 9876543210</span>
+              <span>+91 9901450558</span>
             </div>
 
             <div className="contact-item">
@@ -31,7 +31,8 @@ function Contact() {
             <div className="contact-item">
               <FaMapMarkerAlt />
               <span>
-                742 A, 2nd A Cross Rd, PNS Layout, HRBR Layout, Kalyan Nagar, Bengaluru, Karnataka 560043
+                742 A, 2nd A Cross Rd, PNS Layout, HRBR Layout, 
+                Kalyan Nagar, Bengaluru, Karnataka 560043
               </span>
             </div>
           </div>
@@ -50,7 +51,7 @@ function Contact() {
 
         {/* WhatsApp Floating Button */}
         <a
-          href="https://wa.me/919876543210"
+          href="https://wa.me/919901450558"
           target="_blank"
           rel="noreferrer"
           className="whatsapp-float"
